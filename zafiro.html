@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zafiro - Monitoreo Profesional del Ambiente</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js" type="text/javascript"></script>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-white mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="img/logo_png_2.png" alt="Logo de la Empresa" class="d-inline-block align-text-top">
+                <span class="header-title">Zafiro Monitor</span>
+            </a>
+            <span class="navbar-text text-light ms-auto" id="connectionStatusNav">
+                Estado: Conectando...
+            </span>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div id="securityAlertBox" class="alert alert-success fade show mb-4" role="alert">
+            <h4 class="alert-heading" id="alertHeading">Ambiente Seguro</h4>
+            <p id="alertSuggestion">El sistema Zafiro está monitoreando continuamente el ambiente. No se detectan anomalías.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-thermometer-half fa-3x text-danger mb-3"></i>
+                        <h5 class="card-title">Temperatura</h5>
+                        <p class="display-value"><span id="tempValue">--</span><span class="unit-label">°C</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-tint fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Humedad</h5>
+                        <p class="display-value"><span id="humValue">--</span><span class="unit-label">%</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-lungs fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Nivel de Gas (MQ-2)</h5>
+                        <p class="display-value"><span id="gasValue">--</span><span class="unit-label">ADC</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mt-4 mb-3 text-secondary">Historial Reciente</h2>
+        <div class="history-list">
+            <ul id="historial-list" class="list-unstyled">
+                <li class="history-item text-muted">No hay datos en el historial aún.</li>
+            </ul>
+        </div>
+
+        <p class="text-center text-muted mt-4 mb-3" style="font-size: 0.85em;">Datos actualizados desde el broker MQTT: test.mosquitto.org</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="main.js"></script>
+    
+
+</body>
+</html>
